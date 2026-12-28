@@ -9,11 +9,48 @@ import Education from '../components/Education.astro';
 import Certifications from '../components/Certifications.astro';
 import Footer from '../components/Footer.astro';
 import cv from '../data/cv.json';
+
+const siteUrl = 'https://akhbarulhadi.github.io/';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: `${cv.profile.name} — ${cv.profile.role}`,
+    url: siteUrl,
+    description: cv.profile.summary,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: cv.profile.name,
+    jobTitle: cv.profile.role,
+    url: siteUrl,
+    email: `mailto:${cv.profile.email}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Batam',
+      addressCountry: 'ID',
+    },
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: cv.education.institution,
+    },
+    sameAs: [
+      cv.profile.githubUrl,
+      cv.profile.linkedinUrl,
+      cv.profile.pypiUrl,
+    ],
+    knowsAbout: cv.skills.flatMap((g) => g.items),
+  },
+];
 ---
 
 <BaseLayout
   title={`${cv.profile.name} — ${cv.profile.role}`}
   description={cv.profile.summary}
+  author={cv.profile.name}
+  canonicalUrl={siteUrl}
+  jsonLd={jsonLd}
 >
   <Header name={cv.profile.name} />
   <main>
