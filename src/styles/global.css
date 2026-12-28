@@ -68,6 +68,7 @@ body {
   background-size: 24px 24px;
   color: var(--text);
   line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
@@ -91,7 +92,7 @@ input:focus-visible {
 .container {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 clamp(0.95rem, 3vw, 1.5rem);
 }
 
 /* Header */
@@ -623,7 +624,7 @@ input:focus-visible {
 
 .compact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
   gap: 0.95rem;
 }
 
@@ -711,7 +712,7 @@ input:focus-visible {
 /* Skills */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
   gap: 0.9rem;
 }
 
@@ -729,7 +730,7 @@ input:focus-visible {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 0.55rem 1.4rem;
 }
 
@@ -866,12 +867,12 @@ input:focus-visible {
 .drawer-box {
   width: 100%;
   max-width: 620px;
-  max-height: 85vh;
+  max-height: 85dvh;
   overflow-y: auto;
   background: var(--surface-elevated);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  padding: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
   box-shadow: var(--shadow);
 }
 
@@ -900,6 +901,55 @@ input:focus-visible {
 
   .nav-links {
     display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding: 2.25rem 0 2rem;
+  }
+
+  .section {
+    padding: 2rem 0;
+  }
+
+  .header-inner {
+    min-height: 56px;
+    gap: 0.5rem;
+  }
+
+  .brand {
+    font-size: 0.9rem;
+  }
+
+  .kbd {
+    display: none;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .card-title {
+    overflow-wrap: anywhere;
+  }
+
+  .terminal-body {
+    min-height: 175px;
+    max-height: 220px;
+    padding: 0.75rem;
+    font-size: 0.78rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --max-w: 1120px;
   }
 }
 
