@@ -1,0 +1,62 @@
+---
+interface Props {
+  profile: {
+    name: string;
+    role: string;
+    summary: string;
+    location: string;
+    email: string;
+    linkedinUrl: string;
+    githubUrl: string;
+    pypiUrl: string;
+    cvPdfPath: string;
+  };
+}
+
+const { profile } = Astro.props;
+---
+
+<section id="top" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-eyebrow">{profile.location} · Open to Software Engineer Roles</span>
+      <h1>{profile.name}</h1>
+      <p class="hero-role">&gt; {profile.role}</p>
+      <p class="hero-summary">{profile.summary}</p>
+      <div class="hero-actions">
+        <a href={`mailto:${profile.email}`} class="btn btn-primary">Email Me</a>
+        <a href={profile.githubUrl} class="btn" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href={profile.linkedinUrl} class="btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={profile.pypiUrl} class="btn" target="_blank" rel="noopener noreferrer">PyPI</a>
+      </div>
+    </div>
+
+    <div class="terminal" aria-label="Interactive portfolio terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dots" aria-hidden="true">
+          <span class="dot-r"></span>
+          <span class="dot-y"></span>
+          <span class="dot-g"></span>
+        </div>
+        <span class="terminal-title">akhbarul@portfolio:~</span>
+        <span class="terminal-title">zsh</span>
+      </div>
+      <div class="terminal-body" id="term-output">
+        <p class="term-line"><span class="term-prompt">$</span> welcome</p>
+        <p class="term-line term-muted">Interactive shell ready. Type <span class="term-accent">help</span> to explore.</p>
+        <p class="term-line term-muted">Try: <span class="term-amber">whoami</span> · <span class="term-amber">projects</span> · <span class="term-amber">skills</span> · <span class="term-amber">contact</span></p>
+      </div>
+      <form class="terminal-input-row" id="term-form">
+        <span class="term-prompt">$</span>
+        <input
+          type="text"
+          id="term-input"
+          class="terminal-input"
+          placeholder="type 'help' and press Enter..."
+          autocomplete="off"
+          aria-label="Terminal command input"
+        />
+      </form>
+    </div>
+  </div>
+</section>

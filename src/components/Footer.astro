@@ -1,0 +1,25 @@
+---
+interface Props {
+  profile: {
+    name: string;
+    email: string;
+    githubUrl: string;
+    linkedinUrl: string;
+    pypiUrl: string;
+  };
+}
+
+const { profile } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© {year} {profile.name}</span>
+    <div class="footer-links">
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</footer>

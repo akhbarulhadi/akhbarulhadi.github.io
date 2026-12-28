@@ -1,0 +1,32 @@
+---
+interface Props {
+  education: {
+    institution: string;
+    degree: string;
+    period: string;
+    gpa: string;
+    honor: string;
+    finalProject: string;
+  };
+}
+
+const { education } = Astro.props;
+---
+
+<section id="education" class="section">
+  <div class="container">
+    <h2 class="section-title">Education</h2>
+    <article class="card">
+      <div class="card-header">
+        <h3 class="card-title">{education.institution}</h3>
+        <span class="card-meta">{education.period}</span>
+      </div>
+      <p class="card-subtitle">
+        {education.degree}{education.honor ? ` · ${education.honor}` : ''}
+      </p>
+      <p style="margin-bottom: 0; font-size: 0.92rem; color: var(--text-muted);">
+        <strong>Final Project:</strong> “{education.finalProject}”
+      </p>
+    </article>
+  </div>
+</section>

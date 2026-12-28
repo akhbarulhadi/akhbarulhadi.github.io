@@ -1,0 +1,163 @@
+---
+interface ProjectLink {
+  label: string;
+  url: string;
+}
+
+interface ProjectItem {
+  title: string;
+  subtitle: string;
+  category: string;
+  period: string;
+  role: string;
+  featured: boolean;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+  installCommand?: string;
+  links: ProjectLink[];
+}
+
+interface Props {
+  projects: ProjectItem[];
+}
+
+const { projects } = Astro.props;
+const featured = projects
+  .map((p, idx) => ({ ...p, idx }))
+  .filter((p) => p.featured);
+const others = projects
+  .map((p, idx) => ({ ...p, idx }))
+  .filter((p) => !p.featured);
+const categories = ['All', ...new Set(others.map((p) => p.category))];
+---
+
+<section id="projects" class="section reveal">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Projects</h2>
+      <span class="section-tag">Click any card to inspect details</span>
+    </div>
+
+    <h3 class="subhead">Featured</h3>
+    <div class="featured-grid">
+      {featured.map((project) => (
+        <article
+          class="card card-featured card-clickable"
+          data-spotlight
+          data-project-idx={project.idx}
+          tabindex="0"
+          role="button"
+          aria-label={`Inspect ${project.title}`}
+        >
+          <div class="card-header">
+            <h4 class="card-title">{project.title}</h4>
+            <span class="card-meta">{project.period}</span>
+          </div>
+          <p class="card-subtitle">
+            <span class="chip chip-accent">{project.category}</span>
+            {" "}
+            {project.subtitle} · {project.role}
+          </p>
+          <p>{project.summary}</p>
+          {project.installCommand && (
+            <div class="install-box">
+              <code>{project.installCommand}</code>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy={project.installCommand}
+              >
+                Copy
+              </button>
+            </div>
+          )}
+          {project.highlights.length > 0 && (
+            <ul class="bullet-list">
+              {project.highlights.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          )}
+          <div class="chips">
+            {project.stack.map((tech) => (
+              <span class="chip">{tech}</span>
+            ))}
+          </div>
+          <div class="project-links">
+            <div>
+              {project.links.map((link) =>
+                link.url ? (
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.label} ↗
+                  </a>
+                ) : (
+                  <span class="card-meta">{link.label}</span>
+                )
+              )}
+            </div>
+            <span class="quick-view-hint">Inspect →</span>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <h3 class="subhead">Additional Projects</h3>
+    <div class="filter-bar" role="group" aria-label="Filter additional projects">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          class="filter-btn"
+          data-filter={cat}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <div class="compact-grid" id="other-projects">
+      {others.map((project) => (
+        <article
+          class="card card-clickable"
+          data-spotlight
+          data-category={project.category}
+          data-project-idx={project.idx}
+          tabindex="0"
+          role="button"
+          aria-label={`Inspect ${project.title}`}
+        >
+          <div class="card-header">
+            <h4 class="card-title">{project.title}</h4>
+            <span class="card-meta">{project.period}</span>
+          </div>
+          <p class="card-subtitle">
+            <span class="chip">{project.category}</span>
+            {" "}
+            {project.role}
+          </p>
+          <p>{project.summary}</p>
+          <div class="chips">
+            {project.stack.map((tech) => (
+              <span class="chip">{tech}</span>
+            ))}
+          </div>
+          <div class="project-links">
+            <div>
+              {project.links.map((link) =>
+                link.url ? (
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.label} ↗
+                  </a>
+                ) : (
+                  <span class="card-meta">{link.label}</span>
+                )
+              )}
+            </div>
+            <span class="quick-view-hint">Inspect →</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

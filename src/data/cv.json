@@ -1,0 +1,365 @@
+{
+  "profile": {
+    "name": "Akhbarul Hadi",
+    "role": "Software Engineer",
+    "summary": "Applied Bachelor's graduate in Software Engineering Technology from Politeknik Negeri Batam with hands-on experience in full-stack web development, enterprise dashboards, IoT integration, computer vision, and open-source Python tooling.",
+    "location": "Batam, Indonesia",
+    "email": "akhbarulhadi44@gmail.com",
+    "linkedinLabel": "Akhbarul Hadi",
+    "linkedinUrl": "https://www.linkedin.com/in/akhbarul-hadi-abaa52304/",
+    "githubUrl": "https://github.com/akhbarulhadi",
+    "pypiUrl": "https://pypi.org/project/django-realtime-events/",
+    "cvPdfPath": "/CV-Akhbarul-Hadi-Eng.pdf"
+  },
+  "experience": [
+    {
+      "company": "Schneider Electric Manufacturing Batam",
+      "role": "CAVITE — Digital & Analytics Internship",
+      "period": "July 2025 – July 2026",
+      "location": "Batam, Indonesia (supporting Cavite facility, Philippines)",
+      "highlights": [
+        "Built internal enterprise web applications (ASP.NET Core MVC, SQL Server) for multi-level approval headcount management, a logic tree-based Operational Discipline system, and scrap material monitoring.",
+        "Digitalized warehouse and Kanban material workflows and built interactive production dashboards (Machine Abnormality Tracking, Operational Production, Line Audit, Supply Chain Planning) using Highcharts.js.",
+        "Developed computer vision-integrated web applications (Python/Flask, ONNX, PaddleOCR) for automated material label reading and RPA scripts to reduce manual processing.",
+        "Built the Plant Introduction site as a company profile website supporting manufacturing operations at the Cavite facility, Philippines."
+      ],
+      "tags": [
+        "ASP.NET Core MVC",
+        "SQL Server",
+        "Highcharts.js",
+        "Python / Flask",
+        "ONNX",
+        "PaddleOCR",
+        "RPA"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "django-realtime-events",
+      "subtitle": "Open-Source Python Package (PyPI)",
+      "category": "Open Source",
+      "period": "April 2026",
+      "role": "Author & Maintainer",
+      "featured": true,
+      "summary": "Lightweight plug-and-play Python package published on PyPI to distribute real-time Django model updates via WebSockets and Django Channels.",
+      "highlights": [
+        "Supports Redis and InMemory channel layers with custom create, update, and delete event triggers and optimized payloads.",
+        "Designed for straightforward frontend integration in event-driven web applications."
+      ],
+      "stack": [
+        "Python",
+        "Django",
+        "Django Channels",
+        "WebSockets",
+        "Redis"
+      ],
+      "installCommand": "pip install django-realtime-events",
+      "links": [
+        {
+          "label": "PyPI",
+          "url": "https://pypi.org/project/django-realtime-events/"
+        }
+      ]
+    },
+    {
+      "title": "Cashier POS & Store Management Platform",
+      "subtitle": "Full-Stack Web Application",
+      "category": "Full-Stack",
+      "period": "August 2026",
+      "role": "Personal Project",
+      "featured": true,
+      "summary": "Point of Sale (POS) and store management platform with inventory ledger tracking, Role-Based Access Control, dynamic receipts, and an AI Business Advisor.",
+      "highlights": [
+        "Implemented multi-payment checkout with order holding and responsive cashier UI.",
+        "Integrated Groq AI API to generate automated, sales-driven business recommendations."
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "Prisma ORM",
+        "Zustand",
+        "Groq SDK"
+      ],
+      "links": [
+        {
+          "label": "Live Demo (Vercel)",
+          "url": "https://cashier-pos-five.vercel.app/"
+        }
+      ]
+    },
+    {
+      "title": "Talent Bridge — Data Center & Tech Talent Platform",
+      "subtitle": "Batam Singapore Hackathon 2026",
+      "category": "Full-Stack",
+      "period": "August 2026",
+      "role": "Hackathon Builder (16-hour sprint)",
+      "featured": true,
+      "summary": "End-to-end talent recruitment platform completed in 16 hours combining interactive 2D SOC incident simulations and an AI Resume Parser.",
+      "highlights": [
+        "Built Phaser/React 2D simulations for Security Operations Center (SOC) incident assessments.",
+        "Integrated Flask and RapidOCR for automated resume skill mapping."
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Zustand",
+        "Supabase",
+        "Phaser",
+        "Flask",
+        "RapidOCR"
+      ],
+      "links": [
+        {
+          "label": "Live Demo (Vercel)",
+          "url": "https://talent-bridge-chi.vercel.app/"
+        }
+      ]
+    },
+    {
+      "title": "Urban Street Scrapper",
+      "subtitle": "2D Action Platformer Game",
+      "category": "Game",
+      "period": "August 2026",
+      "role": "Personal Project",
+      "featured": false,
+      "summary": "Browser-based 2D action platformer built with Phaser Engine inside a React/Next.js architecture featuring points, ammunition, double movement, and an upgrade store.",
+      "highlights": [
+        "Secured game state via Next.js Server Actions and JWT to prevent local storage save-data tampering."
+      ],
+      "stack": [
+        "Phaser",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "JWT"
+      ],
+      "links": [
+        {
+          "label": "Live Demo (Vercel)",
+          "url": "https://urban-street-scrapper.vercel.app/"
+        }
+      ]
+    },
+    {
+      "title": "Geoportal PERKIMTAN",
+      "subtitle": "Geospatial Mobile & Web Platform",
+      "category": "Full-Stack",
+      "period": "March 2025 – June 2025",
+      "role": "Fullstack Developer (PBL — Politeknik Batam)",
+      "featured": false,
+      "summary": "Responsive geospatial platform for managing and visualizing housing data for city planning in Batam City, with crowdsourcing features for public transparency.",
+      "highlights": [],
+      "stack": [
+        "Mobile",
+        "Web",
+        "Geospatial",
+        "Crowdsourcing"
+      ],
+      "links": [
+        {
+          "label": "Pamer.in",
+          "url": "https://pbl.polibatam.ac.id/pamerinNew/detail.php?title=geoportal-perkimtan---apps-mobile&id=MzMzMA==&ta=Ng==&id_tim=NDAzMA=="
+        }
+      ]
+    },
+    {
+      "title": "Applenesia Academy",
+      "subtitle": "Backend & Payment System",
+      "category": "Backend",
+      "period": "September 2024 – December 2024",
+      "role": "Backend Developer (PBL — Politeknik Batam)",
+      "featured": false,
+      "summary": "Backend system supporting business management and Apple product repair training with secure authentication, real-time data handling, and payment gateway integration.",
+      "highlights": [],
+      "stack": [
+        "Backend API",
+        "Authentication",
+        "Real-Time Data",
+        "Payment Gateway"
+      ],
+      "links": [
+        {
+          "label": "Pamer.in",
+          "url": "https://pbl.polibatam.ac.id/pamerinNew/detail.php?title=aplikasi-website-applenesia-academy&id=MjQyOA==&ta=NQ==&id_tim=MzE1Nw=="
+        }
+      ]
+    },
+    {
+      "title": "Change Model Part Management (PANASONIC)",
+      "subtitle": "Backend & IoT Telemetry",
+      "category": "IoT",
+      "period": "April 2024 – July 2024",
+      "role": "Backend Developer & IoT Engineer (PBL — Politeknik Batam)",
+      "featured": false,
+      "summary": "Backend architecture and MQTT broker for part model change management and real-time machine temperature acquisition using NodeMCU and BME280 sensors.",
+      "highlights": [],
+      "stack": [
+        "Next.js",
+        "Node.js",
+        "MQTT",
+        "NodeMCU",
+        "BME280"
+      ],
+      "links": [
+        {
+          "label": "Pamer.in",
+          "url": "https://pbl.polibatam.ac.id/pamerinNew/detail.php?title=change-model-part-management&id=MTc1NQ==&ta=NA==&id_tim=MTkzMQ=="
+        }
+      ]
+    },
+    {
+      "title": "Supply Controller Mobile App",
+      "subtitle": "Warehouse Inventory Mobile App",
+      "category": "Mobile",
+      "period": "October 2023 – January 2024",
+      "role": "Fullstack Mobile App Developer (PBL — Politeknik Batam)",
+      "featured": false,
+      "summary": "Mobile application for warehouse inventory efficiency with frontend UI, backend database integration, and real-time synchronization.",
+      "highlights": [],
+      "stack": [
+        "Mobile",
+        "Frontend",
+        "Backend",
+        "Real-Time Sync"
+      ],
+      "links": [
+        {
+          "label": "Pamer.in",
+          "url": "https://pbl.polibatam.ac.id/pamerinNew/detail.php?title=aplikasi-mobile-supply-controller&id=Nzkx&ta=Mw==&id_tim=MTUwNg=="
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "C#",
+        "Python",
+        "Dart",
+        "TypeScript",
+        "JavaScript",
+        "SQL"
+      ]
+    },
+    {
+      "group": "Web Frameworks",
+      "items": [
+        "ASP.NET Core MVC",
+        "Django",
+        "Node.js",
+        "Next.js",
+        "Flask",
+        "Laravel"
+      ]
+    },
+    {
+      "group": "Frontend & UI",
+      "items": [
+        "React",
+        "Flutter",
+        "Tailwind CSS",
+        "Bootstrap",
+        "Highcharts.js",
+        "Phaser"
+      ]
+    },
+    {
+      "group": "Databases",
+      "items": [
+        "SQL Server",
+        "PostgreSQL (Supabase)",
+        "MySQL",
+        "SQLite"
+      ]
+    },
+    {
+      "group": "Architecture & APIs",
+      "items": [
+        "REST API",
+        "WebSockets",
+        "Django Channels",
+        "MQTT"
+      ]
+    },
+    {
+      "group": "AI, CV & IoT",
+      "items": [
+        "ONNX",
+        "PaddleOCR",
+        "RapidOCR",
+        "Groq SDK",
+        "NodeMCU",
+        "RPA"
+      ]
+    }
+  ],
+  "education": {
+    "institution": "Politeknik Negeri Batam",
+    "degree": "Applied Bachelor in Software Engineering Technology",
+    "period": "2022 – 2026",
+    "gpa": "",
+    "honor": "Cum Laude",
+    "finalProject": "Implementation of a Decision Support System for Headcount-Based Employee Management Using the TOPSIS Algorithm"
+  },
+  "certifications": [
+    {
+      "title": "Batam Singapore Hackathon 2026",
+      "issuer": "Batam Innovation Center",
+      "year": "2026",
+      "url": "https://drive.google.com/file/d/1sHCliwhAeE_GP0alar-U7-6yAslmJb0y/view?usp=sharing"
+    },
+    {
+      "title": "Fullstack Developer Associate",
+      "issuer": "CertNexus",
+      "year": "2026",
+      "url": "https://certifications.certnexus.com/177851e9-39a7-43e8-824a-624826d7a3dd#acc.cRybWi2v"
+    },
+    {
+      "title": "Foundations of Coding Full-Stack",
+      "issuer": "Microsoft",
+      "year": "2026",
+      "url": "https://www.coursera.org/account/accomplishments/records/WOBQ9QNKEHZ9"
+    },
+    {
+      "title": "Data Manipulation in SQL Server",
+      "issuer": "Microsoft",
+      "year": "2026",
+      "url": "https://www.coursera.org/account/accomplishments/records/APLF1R9A5HU6"
+    },
+    {
+      "title": "SQL Foundations",
+      "issuer": "Microsoft",
+      "year": "2026",
+      "url": "https://www.coursera.org/account/accomplishments/records/SPQS7H1S299J"
+    },
+    {
+      "title": "Introduction to Generative AI",
+      "issuer": "Google",
+      "year": "2026",
+      "url": "https://www.coursera.org/account/accomplishments/records/YVQBXBJHTCLZ"
+    },
+    {
+      "title": "Foundations of Project Management",
+      "issuer": "Google",
+      "year": "2025",
+      "url": "https://www.coursera.org/account/accomplishments/records/KS1TRJQ698GR"
+    },
+    {
+      "title": "Legacy Responsive Web Design V8",
+      "issuer": "freeCodeCamp",
+      "year": "2025",
+      "url": "https://freecodecamp.org/certification/fcc69c11bd9-6f68-4c48-8c98-55a2c12acde2/responsive-web-design"
+    },
+    {
+      "title": "HACK4ID",
+      "issuer": "KOMINFO",
+      "year": "2023",
+      "url": "https://ems.1000startupdigital.id/downloads/certificates/certificate_1211692162641_123542.pdf?t=1746819499"
+    }
+  ]
+}
