@@ -3,4 +3,10 @@ dist/
 .astro/
 .env
 .env.*
+
+# Private source CV and internal design drafts
+CV-Akhbarul Hadi-Eng.pdf
+concepts_brief.md
+design_draft.md
+2026-12-28_DRIFT_REPORT.md
 CV-Akhbarul Hadi-Eng.pdf
