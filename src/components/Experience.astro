@@ -17,29 +17,33 @@ const { experience } = Astro.props;
 
 <section id="experience" class="section">
   <div class="container">
-    <h2 class="section-title">Experience</h2>
-    {experience.map((item) => (
-      <article class="card card-featured">
-        <div class="card-header">
-          <h3 class="card-title">{item.company}</h3>
-          <span class="card-meta">{item.period}</span>
-        </div>
-        <p class="card-subtitle">
-          <span class="chip chip-accent">Internship</span>
-          {" "}
-          {item.role} · {item.location}
-        </p>
-        <ul class="bullet-list">
-          {item.highlights.map((bullet) => (
-            <li>{bullet}</li>
-          ))}
-        </ul>
-        <div class="chips">
-          {item.tags.map((tag) => (
-            <span class="chip">{tag}</span>
-          ))}
-        </div>
-      </article>
-    ))}
+    <div class="section-header">
+      <div>
+        <span class="section-label">Career</span>
+        <h2 class="section-title">Experience</h2>
+      </div>
+    </div>
+
+    <div class="timeline">
+      {experience.map((item) => (
+        <article class="timeline-item">
+          <div class="timeline-head">
+            <h3 class="timeline-company">{item.company}</h3>
+            <span class="timeline-period">{item.period}</span>
+          </div>
+          <p class="timeline-role">{item.role} · {item.location}</p>
+          <ul class="bullet-list">
+            {item.highlights.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+          <div class="chips">
+            {item.tags.map((tag) => (
+              <span class="chip">{tag}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
 </section>

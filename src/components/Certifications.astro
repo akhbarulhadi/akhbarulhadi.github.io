@@ -15,20 +15,25 @@ const { certifications } = Astro.props;
 
 <section id="certifications" class="section">
   <div class="container">
-    <h2 class="section-title">Certifications & Training</h2>
-    <ul class="cert-grid">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Credentials</span>
+        <h2 class="section-title">Certifications & Training</h2>
+      </div>
+      <span class="section-tag">{certifications.length} verified records</span>
+    </div>
+
+    <ul class="cert-table">
       {certifications.map((cert) => (
-        <li class="cert-item">
-          <div>
-            <div class="cert-title">
-              {cert.url ? (
-                <a href={cert.url} target="_blank" rel="noopener noreferrer">{cert.title} ↗</a>
-              ) : (
-                cert.title
-              )}
-            </div>
-            <div class="cert-issuer">{cert.issuer}</div>
+        <li class="cert-row">
+          <div class="cert-title">
+            {cert.url ? (
+              <a href={cert.url} target="_blank" rel="noopener noreferrer">{cert.title} ↗</a>
+            ) : (
+              cert.title
+            )}
           </div>
+          <span class="cert-issuer">{cert.issuer}</span>
           <span class="cert-year">{cert.year}</span>
         </li>
       ))}

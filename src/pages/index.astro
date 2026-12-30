@@ -95,6 +95,17 @@ const jsonLd = [
     </div>
   </div>
 
+  <!-- Image Lightbox Modal -->
+  <div class="overlay lightbox-overlay" id="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Enlarged project screenshot">
+    <div class="lightbox-box">
+      <div class="lightbox-head">
+        <span class="lightbox-title" id="lightbox-title"></span>
+        <button type="button" class="btn btn-icon" id="lightbox-close" aria-label="Close image">Esc</button>
+      </div>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
   <script is:inline define:vars={{ portfolioData: cv }}>
     const projects = portfolioData.projects;
     const profile = portfolioData.profile;
@@ -141,8 +152,8 @@ const jsonLd = [
       });
     });
 
-    // 2. Cursor Spotlight on Cards
-    document.querySelectorAll('.card').forEach((card) => {
+    // 2. Cursor Spotlight on Bento Cards
+    document.querySelectorAll('.bento-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
         card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
@@ -222,6 +233,30 @@ const jsonLd = [
       drawerOverlay.classList.add('open');
     };
     const closeDrawer = () => drawerOverlay.classList.remove('open');
+
+    // 6b. Image Lightbox Modal
+    const lightboxOverlay = document.getElementById('lightbox-overlay');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const closeLightbox = () => lightboxOverlay?.classList.remove('open');
+
+    document.querySelectorAll('[data-lightbox]').forEach((img) => {
+      img.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const src = img.getAttribute('data-lightbox') || '';
+        const title = img.getAttribute('data-lightbox-title') || '';
+        if (lightboxImg) {
+          lightboxImg.setAttribute('src', src);
+          lightboxImg.setAttribute('alt', `${title} screenshot`);
+        }
+        if (lightboxTitle) lightboxTitle.textContent = title;
+        lightboxOverlay?.classList.add('open');
+      });
+    });
+    document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
+    lightboxOverlay?.addEventListener('click', (e) => {
+      if (e.target === lightboxOverlay) closeLightbox();
+    });
 
     document.querySelectorAll('[data-project-idx]').forEach((card) => {
       card.addEventListener('click', (e) => {
@@ -329,6 +364,7 @@ const jsonLd = [
       } else if (e.key === 'Escape') {
         cmdOverlay?.classList.remove('open');
         closeDrawer();
+        closeLightbox();
       }
     });
   </script>

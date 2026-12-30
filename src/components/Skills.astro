@@ -13,11 +13,17 @@ const { skills } = Astro.props;
 
 <section id="skills" class="section">
   <div class="container">
-    <h2 class="section-title">Technical Skills</h2>
-    <div class="skills-grid">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Capabilities</span>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+    </div>
+
+    <div class="skills-matrix">
       {skills.map((group) => (
-        <div class="card skill-group">
-          <h3>{group.group}</h3>
+        <div class="skill-row">
+          <span class="skill-group-name">{group.group}</span>
           <div class="chips">
             {group.items.map((item) => (
               <span class="chip">{item}</span>

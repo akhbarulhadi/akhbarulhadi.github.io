@@ -15,6 +15,8 @@ interface ProjectItem {
   highlights: string[];
   stack: string[];
   installCommand?: string;
+  image?: string;
+  frameUrl?: string;
   links: ProjectLink[];
 }
 
@@ -23,138 +25,155 @@ interface Props {
 }
 
 const { projects } = Astro.props;
-const featured = projects
-  .map((p, idx) => ({ ...p, idx }))
-  .filter((p) => p.featured);
-const others = projects
-  .map((p, idx) => ({ ...p, idx }))
-  .filter((p) => !p.featured);
-const categories = ['All', ...new Set(others.map((p) => p.category))];
+const indexed = projects.map((p, idx) => ({ ...p, idx }));
+const visualProjects = indexed.filter((p) => Boolean(p.image));
+const ossProject = indexed.find((p) => Boolean(p.installCommand));
+const specProjects = indexed.filter((p) => !p.image && !p.installCommand);
 ---
 
 <section id="projects" class="section reveal">
   <div class="container">
-    <div class="section-head">
-      <h2 class="section-title">Projects</h2>
-      <span class="section-tag">Click any card to inspect details</span>
+    <div class="section-header">
+      <div>
+        <span class="section-label">Selected Work</span>
+        <h2 class="section-title">Projects</h2>
+      </div>
+      <span class="section-tag">Click any project to inspect</span>
     </div>
 
-    <h3 class="subhead">Featured</h3>
-    <div class="featured-grid">
-      {featured.map((project) => (
+    {/* Visual Bento Showcase — 4 real screenshots */}
+    <div class="bento-grid">
+      {visualProjects.map((project) => (
         <article
-          class="card card-featured card-clickable"
-          data-spotlight
+          class="bento-card"
           data-project-idx={project.idx}
           tabindex="0"
           role="button"
           aria-label={`Inspect ${project.title}`}
         >
-          <div class="card-header">
-            <h4 class="card-title">{project.title}</h4>
-            <span class="card-meta">{project.period}</span>
-          </div>
-          <p class="card-subtitle">
-            <span class="chip chip-accent">{project.category}</span>
-            {" "}
-            {project.subtitle} · {project.role}
-          </p>
-          <p>{project.summary}</p>
-          {project.installCommand && (
-            <div class="install-box">
-              <code>{project.installCommand}</code>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy={project.installCommand}
-              >
-                Copy
-              </button>
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="chrome-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="chrome-url">{project.frameUrl || project.title}</span>
             </div>
-          )}
-          {project.highlights.length > 0 && (
-            <ul class="bullet-list">
-              {project.highlights.map((bullet) => (
-                <li>{bullet}</li>
+            <div class="browser-viewport">
+              <img
+                src={project.image || '/images/no-image.svg'}
+                alt={`${project.title} preview screenshot`}
+                data-lightbox={project.image || '/images/no-image.svg'}
+                data-lightbox-title={project.title}
+                title="Click to enlarge image"
+                loading="lazy"
+                decoding="async"
+                onerror="this.onerror=null;this.src='/images/no-image.svg';this.setAttribute('data-lightbox','/images/no-image.svg');"
+              />
+            </div>
+          </div>
+
+          <div class="bento-body">
+            <div class="bento-top">
+              <h3 class="bento-title">{project.title}</h3>
+              <span class="bento-period">{project.period}</span>
+            </div>
+            <p class="bento-desc">{project.summary}</p>
+            <div class="chips">
+              {project.stack.slice(0, 5).map((tech) => (
+                <span class="chip">{tech}</span>
               ))}
-            </ul>
-          )}
-          <div class="chips">
-            {project.stack.map((tech) => (
-              <span class="chip">{tech}</span>
-            ))}
-          </div>
-          <div class="project-links">
-            <div>
-              {project.links.map((link) =>
-                link.url ? (
-                  <a href={link.url} target="_blank" rel="noopener noreferrer">
-                    {link.label} ↗
-                  </a>
-                ) : (
-                  <span class="card-meta">{link.label}</span>
-                )
-              )}
             </div>
-            <span class="quick-view-hint">Inspect →</span>
+            <div class="bento-foot">
+              <div>
+                {project.links.map((link) =>
+                  link.url ? (
+                    <a href={link.url} target="_blank" rel="noopener noreferrer">
+                      {link.label} ↗
+                    </a>
+                  ) : null
+                )}
+              </div>
+              <span class="inspect-hint">Inspect →</span>
+            </div>
           </div>
         </article>
       ))}
     </div>
 
-    <h3 class="subhead">Additional Projects</h3>
-    <div class="filter-bar" role="group" aria-label="Filter additional projects">
-      {categories.map((cat, idx) => (
-        <button
-          type="button"
-          class="filter-btn"
-          data-filter={cat}
-          aria-pressed={idx === 0 ? 'true' : 'false'}
-        >
-          {cat}
-        </button>
-      ))}
-    </div>
+    {/* Open Source Package Highlight */}
+    {ossProject && (
+      <article
+        class="oss-band"
+        data-project-idx={ossProject.idx}
+        tabindex="0"
+        role="button"
+        aria-label={`Inspect ${ossProject.title}`}
+      >
+        <div>
+          <span class="chip chip-accent" style="margin-bottom: 0.6rem; display: inline-block;">
+            Open Source · PyPI
+          </span>
+          <h3 class="bento-title" style="font-size: 1.2rem; margin-bottom: 0.35rem;">
+            {ossProject.title}
+          </h3>
+          <p class="bento-desc" style="margin-bottom: 0.85rem;">{ossProject.summary}</p>
+          <div class="chips">
+            {ossProject.stack.map((tech) => (
+              <span class="chip">{tech}</span>
+            ))}
+          </div>
+        </div>
+        <div>
+          {ossProject.installCommand && (
+            <div class="install-box">
+              <code>$ {ossProject.installCommand}</code>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy={ossProject.installCommand}
+              >
+                Copy
+              </button>
+            </div>
+          )}
+          <div class="bento-foot" style="border-top: none; padding-top: 0.35rem; margin-top: 0.25rem;">
+            {ossProject.links.map((link) =>
+              link.url ? (
+                <a href={link.url} target="_blank" rel="noopener noreferrer">
+                  View on {link.label} ↗
+                </a>
+              ) : null
+            )}
+            <span class="inspect-hint">Inspect →</span>
+          </div>
+        </div>
+      </article>
+    )}
 
-    <div class="compact-grid" id="other-projects">
-      {others.map((project) => (
+    {/* Engineering Index — Remaining PBL Projects */}
+    <h3 class="subhead">Engineering Archive</h3>
+    <div class="spec-list">
+      {specProjects.map((project) => (
         <article
-          class="card card-clickable"
-          data-spotlight
-          data-category={project.category}
+          class="spec-row"
           data-project-idx={project.idx}
           tabindex="0"
           role="button"
           aria-label={`Inspect ${project.title}`}
         >
-          <div class="card-header">
-            <h4 class="card-title">{project.title}</h4>
-            <span class="card-meta">{project.period}</span>
+          <div>
+            <h4 class="spec-title">{project.title}</h4>
+            <span class="spec-meta">{project.category} · {project.period}</span>
           </div>
-          <p class="card-subtitle">
-            <span class="chip">{project.category}</span>
-            {" "}
-            {project.role}
-          </p>
-          <p>{project.summary}</p>
-          <div class="chips">
-            {project.stack.map((tech) => (
-              <span class="chip">{tech}</span>
-            ))}
-          </div>
-          <div class="project-links">
-            <div>
-              {project.links.map((link) =>
-                link.url ? (
-                  <a href={link.url} target="_blank" rel="noopener noreferrer">
-                    {link.label} ↗
-                  </a>
-                ) : (
-                  <span class="card-meta">{link.label}</span>
-                )
-              )}
-            </div>
-            <span class="quick-view-hint">Inspect →</span>
+          <p class="spec-summary">{project.summary}</p>
+          <div style="display:flex; align-items:center; gap:0.85rem;">
+            {project.links.map((link) =>
+              link.url ? (
+                <a href={link.url} target="_blank" rel="noopener noreferrer" style="font-size:0.84rem; color:var(--accent-color); white-space:nowrap;">
+                  {link.label} ↗
+                </a>
+              ) : null
+            )}
           </div>
         </article>
       ))}

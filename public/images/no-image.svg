@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0d0d10"/>
+  <rect x="24" y="24" width="752" height="452" rx="16" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <g transform="translate(364 196)" stroke="#71717a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="72" height="56" rx="8"/>
+    <circle cx="22" cy="20" r="6"/>
+    <path d="M4 46L24 28L38 40L52 24L68 42"/>
+  </g>
+  <text x="400" y="294" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="1.5">NO PREVIEW AVAILABLE</text>
+</svg>
