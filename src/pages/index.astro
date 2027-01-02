@@ -8,60 +8,63 @@ import Skills from '../components/Skills.astro';
 import Education from '../components/Education.astro';
 import Certifications from '../components/Certifications.astro';
 import Footer from '../components/Footer.astro';
-import cv from '../data/cv.json';
+import { portfolio, pypiUrl, getClientPayload } from '../data/portfolio';
 
-const siteUrl = 'https://akhbarulhadi.github.io/';
+const siteUrl = Astro.site ? new URL('/', Astro.site).href : Astro.url.href;
+const clientPayload = getClientPayload();
+const [locality = '', country = ''] = portfolio.profile.location.split(',').map((s) => s.trim());
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: `${cv.profile.name} — ${cv.profile.role}`,
+    name: `${portfolio.profile.name} — ${portfolio.profile.role}`,
     url: siteUrl,
-    description: cv.profile.summary,
+    description: portfolio.profile.summary,
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: cv.profile.name,
-    jobTitle: cv.profile.role,
+    name: portfolio.profile.name,
+    jobTitle: portfolio.profile.role,
     url: siteUrl,
-    email: `mailto:${cv.profile.email}`,
+    email: `mailto:${portfolio.profile.email}`,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Batam',
-      addressCountry: 'ID',
+      addressLocality: locality,
+      addressCountry: country === 'Indonesia' ? 'ID' : country,
     },
     alumniOf: {
       '@type': 'CollegeOrUniversity',
-      name: cv.education.institution,
+      name: portfolio.education.institution,
     },
     sameAs: [
-      cv.profile.githubUrl,
-      cv.profile.linkedinUrl,
-      cv.profile.pypiUrl,
+      portfolio.profile.githubUrl,
+      portfolio.profile.linkedinUrl,
+      ...(pypiUrl ? [pypiUrl] : []),
     ],
-    knowsAbout: cv.skills.flatMap((g) => g.items),
+    knowsAbout: portfolio.skills.flatMap((g) => g.items),
   },
 ];
 ---
 
 <BaseLayout
-  title={`${cv.profile.name} — ${cv.profile.role}`}
-  description={cv.profile.summary}
-  author={cv.profile.name}
+  title={`${portfolio.profile.name} — ${portfolio.profile.role}`}
+  description={portfolio.profile.summary}
+  author={portfolio.profile.name}
   canonicalUrl={siteUrl}
   jsonLd={jsonLd}
 >
-  <Header name={cv.profile.name} />
+  <Header name={portfolio.profile.name} />
   <main>
-    <Hero profile={cv.profile} />
-    <div class="reveal"><Experience experience={cv.experience} /></div>
-    <Projects projects={cv.projects} />
-    <div class="reveal"><Skills skills={cv.skills} /></div>
-    <div class="reveal"><Education education={cv.education} /></div>
-    <div class="reveal"><Certifications certifications={cv.certifications} /></div>
+    <Hero profile={portfolio.profile} />
+    <div class="reveal"><Experience experience={portfolio.experience} /></div>
+    <Projects projects={portfolio.projects} />
+    <div class="reveal"><Skills skills={portfolio.skills} /></div>
+    <div class="reveal"><Education education={portfolio.education} /></div>
+    <div class="reveal"><Certifications certifications={portfolio.certifications} /></div>
   </main>
-  <Footer profile={cv.profile} />
+  <Footer profile={portfolio.profile} />
 
   <!-- Command Palette (Ctrl+K) -->
   <div class="overlay" id="cmd-overlay" role="dialog" aria-modal="true" aria-label="Command palette">
@@ -106,266 +109,13 @@ const jsonLd = [
     </div>
   </div>
 
-  <script is:inline define:vars={{ portfolioData: cv }}>
-    const projects = portfolioData.projects;
-    const profile = portfolioData.profile;
-
-    // 1. Animated Theme Toggle with Circular Wave Reveal
-    const themeBtn = document.getElementById('theme-toggle');
-    const syncThemeState = () => {
-      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-      if (themeBtn) themeBtn.setAttribute('aria-checked', cur === 'dark' ? 'true' : 'false');
-    };
-    const applyTheme = (next) => {
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch {}
-      syncThemeState();
-    };
-    syncThemeState();
-    themeBtn?.addEventListener('click', (e) => {
-      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = cur === 'dark' ? 'light' : 'dark';
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!document.startViewTransition || prefersReduced) {
-        applyTheme(next);
-        return;
-      }
-      const rect = themeBtn.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-      const transition = document.startViewTransition(() => applyTheme(next));
-      transition.ready.then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${endRadius}px at ${x}px ${y}px)`
-            ]
-          },
-          {
-            duration: 500,
-            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            pseudoElement: '::view-transition-new(root)'
-          }
-        );
-      });
-    });
-
-    // 2. Cursor Spotlight on Bento Cards
-    document.querySelectorAll('.bento-card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
-    });
-
-    // 3. Scroll Reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-    // 4. Copy Buttons
-    const copyText = async (text, btn) => {
-      try {
-        await navigator.clipboard.writeText(text);
-        if (btn) {
-          const orig = btn.textContent;
-          btn.textContent = 'Copied';
-          setTimeout(() => { btn.textContent = orig; }, 1400);
-        }
-      } catch {}
-    };
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-copy]');
-      if (!btn) return;
-      e.stopPropagation();
-      copyText(btn.getAttribute('data-copy') || '', btn);
-    });
-
-    // 5. Category Filter Chips
-    const filterBtns = document.querySelectorAll('[data-filter]');
-    const projectCards = document.querySelectorAll('#other-projects [data-category]');
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const selected = btn.getAttribute('data-filter');
-        filterBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-        projectCards.forEach((card) => {
-          const match = selected === 'All' || card.getAttribute('data-category') === selected;
-          card.style.display = match ? '' : 'none';
-        });
-      });
-    });
-
-    // 6. Project Quick-View Drawer
-    const drawerOverlay = document.getElementById('drawer-overlay');
-    const openDrawer = (idx) => {
-      const p = projects[idx];
-      if (!p) return;
-      document.getElementById('drawer-title').textContent = p.title;
-      document.getElementById('drawer-meta').textContent = `${p.category} · ${p.role} · ${p.period}`;
-      document.getElementById('drawer-summary').textContent = p.summary;
-
-      const installWrap = document.getElementById('drawer-install');
-      installWrap.innerHTML = p.installCommand
-        ? `<div class="install-box"><code>${p.installCommand}</code><button type="button" class="copy-btn" data-copy="${p.installCommand}">Copy</button></div>`
-        : '';
-
-      const hl = document.getElementById('drawer-highlights');
-      hl.innerHTML = (p.highlights || []).map((h) => `<li>${h}</li>`).join('');
-
-      const st = document.getElementById('drawer-stack');
-      st.innerHTML = (p.stack || []).map((s) => `<span class="chip">${s}</span>`).join('');
-
-      const lk = document.getElementById('drawer-links');
-      lk.innerHTML = (p.links || [])
-        .filter((l) => l.url)
-        .map((l) => `<a class="btn btn-primary" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`)
-        .join('');
-
-      drawerOverlay.classList.add('open');
-    };
-    const closeDrawer = () => drawerOverlay.classList.remove('open');
-
-    // 6b. Image Lightbox Modal
-    const lightboxOverlay = document.getElementById('lightbox-overlay');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxTitle = document.getElementById('lightbox-title');
-    const closeLightbox = () => lightboxOverlay?.classList.remove('open');
-
-    document.querySelectorAll('[data-lightbox]').forEach((img) => {
-      img.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const src = img.getAttribute('data-lightbox') || '';
-        const title = img.getAttribute('data-lightbox-title') || '';
-        if (lightboxImg) {
-          lightboxImg.setAttribute('src', src);
-          lightboxImg.setAttribute('alt', `${title} screenshot`);
-        }
-        if (lightboxTitle) lightboxTitle.textContent = title;
-        lightboxOverlay?.classList.add('open');
-      });
-    });
-    document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
-    lightboxOverlay?.addEventListener('click', (e) => {
-      if (e.target === lightboxOverlay) closeLightbox();
-    });
-
-    document.querySelectorAll('[data-project-idx]').forEach((card) => {
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('a, button')) return;
-        openDrawer(Number(card.getAttribute('data-project-idx')));
-      });
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openDrawer(Number(card.getAttribute('data-project-idx')));
-        }
-      });
-    });
-    document.getElementById('drawer-close')?.addEventListener('click', closeDrawer);
-    drawerOverlay?.addEventListener('click', (e) => {
-      if (e.target === drawerOverlay) closeDrawer();
-    });
-
-    // 7. Interactive Mini Terminal
-    const termForm = document.getElementById('term-form');
-    const termInput = document.getElementById('term-input');
-    const termOut = document.getElementById('term-output');
-    const printLine = (html) => {
-      const p = document.createElement('p');
-      p.className = 'term-line';
-      p.innerHTML = html;
-      termOut.appendChild(p);
-      termOut.scrollTop = termOut.scrollHeight;
-    };
-    const termCommands = {
-      help: () => `<span class="term-accent">Available commands:</span> whoami, projects, skills, contact, theme, clear`,
-      whoami: () => `${profile.name} — ${profile.role}\nBatam, ID · Politeknik Negeri Batam`,
-      projects: () => projects.map((p, i) => `${i + 1}. ${p.title} <span class="term-muted">[${p.category}]</span>`).join('\n'),
-      skills: () => portfolioData.skills.map((g) => `<span class="term-amber">${g.group}:</span> ${g.items.join(', ')}`).join('\n'),
-      contact: () => `Email: ${profile.email}\nLinkedIn: ${profile.linkedinUrl}\nGitHub: ${profile.githubUrl}`,
-      theme: () => { themeBtn?.click(); return 'Switched theme.'; },
-      clear: () => { termOut.innerHTML = ''; return ''; }
-    };
-    termForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const raw = termInput.value.trim();
-      if (!raw) return;
-      const cmd = raw.toLowerCase();
-      printLine(`<span class="term-prompt">$</span> ${raw}`);
-      if (cmd in termCommands) {
-        const res = termCommands[cmd]();
-        if (res) printLine(res);
-      } else {
-        printLine(`<span class="term-muted">Unknown command: ${cmd}. Type <span class="term-accent">help</span>.</span>`);
-      }
-      termInput.value = '';
-    });
-
-    // 8. Command Palette (Ctrl+K)
-    const cmdOverlay = document.getElementById('cmd-overlay');
-    const cmdInput = document.getElementById('cmd-input');
-    const cmdList = document.getElementById('cmd-list');
-    const actions = [
-      { label: 'Jump to Experience', hint: '#experience', run: () => location.hash = '#experience' },
-      { label: 'Jump to Projects', hint: '#projects', run: () => location.hash = '#projects' },
-      { label: 'Jump to Skills', hint: '#skills', run: () => location.hash = '#skills' },
-      { label: 'Jump to Certifications', hint: '#certifications', run: () => location.hash = '#certifications' },
-      { label: 'Copy Email', hint: profile.email, run: () => copyText(profile.email) },
-      { label: 'Copy pip install django-realtime-events', hint: 'PyPI', run: () => copyText('pip install django-realtime-events') },
-      { label: 'Toggle Dark / Light Theme', hint: 'Theme', run: () => themeBtn?.click() },
-      ...projects.map((p, idx) => ({
-        label: `Inspect: ${p.title}`,
-        hint: p.category,
-        run: () => openDrawer(idx)
-      }))
-    ];
-    const renderCmd = (q = '') => {
-      const ql = q.toLowerCase();
-      const filtered = actions.filter((a) => a.label.toLowerCase().includes(ql) || a.hint.toLowerCase().includes(ql));
-      cmdList.innerHTML = '';
-      filtered.forEach((a) => {
-        const li = document.createElement('li');
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'cmd-item';
-        btn.innerHTML = `<span>${a.label}</span><span class="cmd-hint">${a.hint}</span>`;
-        btn.addEventListener('click', () => {
-          cmdOverlay.classList.remove('open');
-          a.run();
-        });
-        li.appendChild(btn);
-        cmdList.appendChild(li);
-      });
-    };
-    const openCmd = () => {
-      cmdOverlay.classList.add('open');
-      cmdInput.value = '';
-      renderCmd();
-      setTimeout(() => cmdInput.focus(), 10);
-    };
-    document.getElementById('cmd-trigger')?.addEventListener('click', openCmd);
-    cmdInput?.addEventListener('input', () => renderCmd(cmdInput.value));
-    cmdOverlay?.addEventListener('click', (e) => {
-      if (e.target === cmdOverlay) cmdOverlay.classList.remove('open');
-    });
-    document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        openCmd();
-      } else if (e.key === 'Escape') {
-        cmdOverlay?.classList.remove('open');
-        closeDrawer();
-        closeLightbox();
-      }
-    });
+  <script
+    type="application/json"
+    id="portfolio-payload"
+    is:inline
+    set:html={JSON.stringify(clientPayload)}
+  />
+  <script>
+    import '../scripts/main';
   </script>
 </BaseLayout>

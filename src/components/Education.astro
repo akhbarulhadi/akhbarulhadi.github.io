@@ -1,13 +1,8 @@
 ---
+import type { EducationInfo } from '../data/portfolio';
+
 interface Props {
-  education: {
-    institution: string;
-    degree: string;
-    period: string;
-    gpa: string;
-    honor: string;
-    finalProject: string;
-  };
+  education: EducationInfo;
 }
 
 const { education } = Astro.props;

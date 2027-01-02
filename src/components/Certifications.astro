@@ -1,13 +1,8 @@
 ---
-interface Certification {
-  title: string;
-  issuer: string;
-  year: string;
-  url: string;
-}
+import type { CertificationItem } from '../data/portfolio';
 
 interface Props {
-  certifications: Certification[];
+  certifications: CertificationItem[];
 }
 
 const { certifications } = Astro.props;
