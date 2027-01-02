@@ -146,11 +146,42 @@ input:focus-visible {
   display: block;
 }
 
+.site-nav {
+  display: flex;
+  align-items: center;
+}
+
+.btn.menu-toggle {
+  display: none;
+  padding: 0.4rem 0.5rem;
+}
+
+.menu-toggle .icon-close {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
 .nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   align-items: center;
   gap: 1.35rem;
   font-size: 0.85rem;
+  position: static;
+  inset: auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
 }
 
 .nav-links a {
@@ -1180,7 +1211,87 @@ input:focus-visible {
     grid-column: 1 / -1;
   }
 
-  .nav-links {
+  .brand {
+    margin-inline-end: auto;
+  }
+
+  .header-actions {
+    order: 2;
+  }
+
+  .site-nav {
+    order: 3;
+  }
+
+  .btn.menu-toggle {
+    display: inline-flex;
+    anchor-name: --menu-button;
+  }
+
+  .site-menu {
+    display: none;
+    position: fixed;
+    inset: auto;
+    inset-block-start: 4.1rem;
+    inset-block-start: anchor(--menu-button bottom);
+    inset-inline-end: 1rem;
+    margin-block-start: 0.5rem;
+    inline-size: min(76dvw, 15rem);
+    max-inline-size: calc(100dvw - 2rem);
+    max-block-size: calc(100dvh - 5.5rem);
+    overflow: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: 0.45rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    z-index: 40;
+  }
+
+  .site-menu:is(:popover-open, .\:popover-open) {
+    display: flex;
+  }
+
+  .site-menu a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .site-menu a:hover,
+  .site-menu a:focus-visible {
+    background: var(--bg-surface);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-menu {
+      opacity: 0;
+      translate: 0 -6px;
+      transition: opacity 0.18s ease, translate 0.18s ease, display 0.18s, overlay 0.18s;
+      transition-behavior: allow-discrete;
+    }
+
+    .site-menu:is(:popover-open, .\:popover-open) {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @starting-style {
+      .site-menu:is(:popover-open, .\:popover-open) {
+        opacity: 0;
+        translate: 0 -6px;
+      }
+    }
+  }
+}
+
+@supports not selector(:popover-open) {
+  .site-menu[popover]:not(.\:popover-open) {
     display: none;
   }
 }

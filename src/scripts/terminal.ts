@@ -113,6 +113,7 @@ export function initTerminalAndPalette(
     { label: 'Jump to Experience', hint: '#experience', run: () => { location.hash = '#experience'; } },
     { label: 'Jump to Projects', hint: '#projects', run: () => { location.hash = '#projects'; } },
     { label: 'Jump to Skills', hint: '#skills', run: () => { location.hash = '#skills'; } },
+    { label: 'Jump to Education', hint: '#education', run: () => { location.hash = '#education'; } },
     { label: 'Jump to Certifications', hint: '#certifications', run: () => { location.hash = '#certifications'; } },
     { label: 'Copy Email', hint: profile.email, run: () => { copyText(profile.email); } },
     ...(primaryInstallCommand
