@@ -9,7 +9,22 @@ const { name } = Astro.props;
 <header class="site-header">
   <div class="container header-inner">
     <a href="#top" class="brand">
-      <span class="brand-dot" aria-hidden="true"></span>
+      <img
+        src="/images/ICON-LIGHT.svg"
+        alt=""
+        width="32"
+        height="20"
+        class="brand-icon brand-icon-for-dark"
+        aria-hidden="true"
+      />
+      <img
+        src="/images/ICON-DARK.svg"
+        alt=""
+        width="32"
+        height="20"
+        class="brand-icon brand-icon-for-light"
+        aria-hidden="true"
+      />
       <span>{name}</span>
     </a>
     <nav class="nav-links" aria-label="Primary navigation">
