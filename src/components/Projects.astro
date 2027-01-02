@@ -110,13 +110,13 @@ const specProjects = indexed.filter((p) => !p.image && !p.installCommand);
         aria-label={`Inspect ${ossProject.title}`}
       >
         <div>
-          <span class="chip chip-accent" style="margin-bottom: 0.6rem; display: inline-block;">
+          <span class="chip chip-accent oss-badge">
             Open Source · PyPI
           </span>
-          <h3 class="bento-title" style="font-size: 1.2rem; margin-bottom: 0.35rem;">
+          <h3 class="bento-title oss-title">
             {ossProject.title}
           </h3>
-          <p class="bento-desc" style="margin-bottom: 0.85rem;">{ossProject.summary}</p>
+          <p class="bento-desc oss-desc">{ossProject.summary}</p>
           <div class="chips">
             {ossProject.stack.map((tech) => (
               <span class="chip">{tech}</span>
@@ -136,7 +136,7 @@ const specProjects = indexed.filter((p) => !p.image && !p.installCommand);
               </button>
             </div>
           )}
-          <div class="bento-foot" style="border-top: none; padding-top: 0.35rem; margin-top: 0.25rem;">
+          <div class="bento-foot oss-foot">
             {ossProject.links.map((link) =>
               link.url ? (
                 <a href={link.url} target="_blank" rel="noopener noreferrer">
@@ -166,10 +166,10 @@ const specProjects = indexed.filter((p) => !p.image && !p.installCommand);
             <span class="spec-meta">{project.category} · {project.period}</span>
           </div>
           <p class="spec-summary">{project.summary}</p>
-          <div style="display:flex; align-items:center; gap:0.85rem;">
+          <div class="spec-links">
             {project.links.map((link) =>
               link.url ? (
-                <a href={link.url} target="_blank" rel="noopener noreferrer" style="font-size:0.84rem; color:var(--accent-color); white-space:nowrap;">
+                <a href={link.url} target="_blank" rel="noopener noreferrer" class="spec-link">
                   {link.label} ↗
                 </a>
               ) : null
