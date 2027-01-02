@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://akhbarulhadi.github.io/sitemap.xml

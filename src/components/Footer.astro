@@ -1,12 +1,8 @@
 ---
+import type { Profile } from '../data/portfolio';
+
 interface Props {
-  profile: {
-    name: string;
-    email: string;
-    githubUrl: string;
-    linkedinUrl: string;
-    pypiUrl: string;
-  };
+  profile: Pick<Profile, 'name' | 'email' | 'githubUrl' | 'linkedinUrl'>;
 }
 
 const { profile } = Astro.props;

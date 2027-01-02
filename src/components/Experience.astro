@@ -1,12 +1,5 @@
 ---
-interface ExperienceItem {
-  company: string;
-  role: string;
-  period: string;
-  location: string;
-  highlights: string[];
-  tags: string[];
-}
+import type { ExperienceItem } from '../data/portfolio';
 
 interface Props {
   experience: ExperienceItem[];

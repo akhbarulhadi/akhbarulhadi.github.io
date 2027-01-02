@@ -5,10 +5,8 @@
     "summary": "Applied Bachelor's graduate in Software Engineering Technology from Politeknik Negeri Batam with hands-on experience in full-stack web development, enterprise dashboards, IoT integration, computer vision, and open-source Python tooling.",
     "location": "Batam, Indonesia",
     "email": "akhbarulhadi44@gmail.com",
-    "linkedinLabel": "Akhbarul Hadi",
     "linkedinUrl": "https://www.linkedin.com/in/akhbarul-hadi-abaa52304/",
-    "githubUrl": "https://github.com/akhbarulhadi",
-    "pypiUrl": "https://pypi.org/project/django-realtime-events/"
+    "githubUrl": "https://github.com/akhbarulhadi"
   },
   "experience": [
     {
@@ -40,7 +38,6 @@
       "category": "Open Source",
       "period": "April 2026",
       "role": "Author & Maintainer",
-      "featured": true,
       "summary": "Lightweight plug-and-play Python package published on PyPI to distribute real-time Django model updates via WebSockets and Django Channels.",
       "highlights": [
         "Supports Redis and InMemory channel layers with custom create, update, and delete event triggers and optimized payloads.",
@@ -67,7 +64,6 @@
       "category": "Full-Stack",
       "period": "August 2026",
       "role": "Personal Project",
-      "featured": true,
       "summary": "Point of Sale (POS) and store management platform with inventory ledger tracking, Role-Based Access Control, dynamic receipts, and an AI Business Advisor.",
       "highlights": [
         "Implemented multi-payment checkout with order holding and responsive cashier UI.",
@@ -97,7 +93,6 @@
       "category": "Full-Stack",
       "period": "August 2026",
       "role": "Hackathon Builder (16-hour sprint)",
-      "featured": true,
       "summary": "End-to-end talent recruitment platform completed in 16 hours combining interactive 2D SOC incident simulations and an AI Resume Parser.",
       "highlights": [
         "Built Phaser/React 2D simulations for Security Operations Center (SOC) incident assessments.",
@@ -128,7 +123,6 @@
       "category": "Game",
       "period": "August 2026",
       "role": "Personal Project",
-      "featured": false,
       "summary": "Browser-based 2D action platformer built with Phaser Engine inside a React/Next.js architecture featuring points, ammunition, double movement, and an upgrade store.",
       "highlights": [
         "Secured game state via Next.js Server Actions and JWT to prevent local storage save-data tampering."
@@ -155,7 +149,6 @@
       "category": "Full-Stack",
       "period": "March 2025 – June 2025",
       "role": "Fullstack Developer (PBL — Politeknik Batam)",
-      "featured": false,
       "summary": "Responsive geospatial platform for managing and visualizing housing data for city planning in Batam City, with crowdsourcing features for public transparency.",
       "highlights": [],
       "stack": [
@@ -179,7 +172,6 @@
       "category": "Backend",
       "period": "September 2024 – December 2024",
       "role": "Backend Developer (PBL — Politeknik Batam)",
-      "featured": false,
       "summary": "Backend system supporting business management and Apple product repair training with secure authentication, real-time data handling, and payment gateway integration.",
       "highlights": [],
       "stack": [
@@ -201,7 +193,6 @@
       "category": "IoT",
       "period": "April 2024 – July 2024",
       "role": "Backend Developer & IoT Engineer (PBL — Politeknik Batam)",
-      "featured": false,
       "summary": "Backend architecture and MQTT broker for part model change management and real-time machine temperature acquisition using NodeMCU and BME280 sensors.",
       "highlights": [],
       "stack": [
@@ -224,7 +215,6 @@
       "category": "Mobile",
       "period": "October 2023 – January 2024",
       "role": "Fullstack Mobile App Developer (PBL — Politeknik Batam)",
-      "featured": false,
       "summary": "Mobile application for warehouse inventory efficiency with frontend UI, backend database integration, and real-time synchronization.",
       "highlights": [],
       "stack": [
@@ -309,7 +299,6 @@
     "institution": "Politeknik Negeri Batam",
     "degree": "Applied Bachelor in Software Engineering Technology",
     "period": "2022 – 2026",
-    "gpa": "",
     "honor": "Cum Laude",
     "finalProject": "Implementation of a Decision Support System for Headcount-Based Employee Management Using the TOPSIS Algorithm"
   },

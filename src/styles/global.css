@@ -662,21 +662,6 @@ input:focus-visible {
   transform: scale(1.03);
 }
 
-.img-fallback {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  padding: 1rem;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--text-subtle);
-}
-
 .bento-body {
   padding: 1.25rem;
   display: flex;
@@ -753,6 +738,42 @@ input:focus-visible {
 
 .oss-band:hover {
   border-color: var(--border-strong);
+}
+
+.oss-badge {
+  margin-bottom: 0.6rem;
+  display: inline-block;
+}
+
+.oss-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.35rem;
+}
+
+.oss-desc {
+  margin-bottom: 0.85rem;
+}
+
+.oss-foot {
+  border-top: none;
+  padding-top: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.spec-links {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.spec-link {
+  font-size: 0.84rem;
+  color: var(--accent-color);
+  white-space: nowrap;
+}
+
+.drawer-links {
+  margin-top: 1.25rem;
 }
 
 .install-box {
