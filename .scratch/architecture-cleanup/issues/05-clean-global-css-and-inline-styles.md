@@ -4,9 +4,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Unused `.img-fallback` rule is removed from the global stylesheet.
-- [ ] Inline `style=""` attributes identified in the projects section and home page are replaced with stylesheet classes.
-- [ ] Visual layout and responsive appearance remain unchanged across desktop and mobile.
-- [ ] `npm run build` passes.
+- [x] Unused `.img-fallback` rule is removed from the global stylesheet.
+- [x] Inline `style=""` attributes identified in the projects section and home page are replaced with stylesheet classes.
+- [x] Visual layout and responsive appearance remain unchanged across desktop and mobile.
+- [x] `npm run build` passes.

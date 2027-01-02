@@ -1,4 +1,4 @@
-import type { ProjectItem } from '../data/portfolio';
+import type { ClientProjectItem } from '../data/portfolio';
 
 export interface OverlayController {
   openDrawer: (idx: number) => void;
@@ -6,7 +6,7 @@ export interface OverlayController {
   closeLightbox: () => void;
 }
 
-export function initOverlays(projects: ProjectItem[]): OverlayController {
+export function initOverlays(projects: ClientProjectItem[]): OverlayController {
   const drawerOverlay = document.getElementById('drawer-overlay');
   const drawerTitle = document.getElementById('drawer-title');
   const drawerMeta = document.getElementById('drawer-meta');

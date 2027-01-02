@@ -4,10 +4,10 @@
 
 **Blocked by:** 01: Add automated Astro type checking
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] All section modules and the home page consume types and data from the single portfolio module instead of declaring duplicate local prop interfaces.
-- [ ] Drifted/unused fields (`cvPdfPath`, `pypiUrl`, `linkedinLabel`, `education.gpa`, `projects[].featured`) are removed from the data and interfaces.
-- [ ] Terminal `whoami` text and command palette install command values are derived from the portfolio module rather than hardcoded duplicates.
-- [ ] Unready project screenshot filenames (`-none` suffix in `public/images/`) and `onerror` fallback remain untouched per ADR-0001.
-- [ ] `npm run check` and `npm run build` pass.
+- [x] All section modules and the home page consume types and data from the single portfolio module instead of declaring duplicate local prop interfaces.
+- [x] Drifted/unused fields (`cvPdfPath`, `pypiUrl`, `linkedinLabel`, `education.gpa`, `projects[].featured`) are removed from the data and interfaces.
+- [x] Terminal `whoami` text and command palette install command values are derived from the portfolio module rather than hardcoded duplicates.
+- [x] Unready project screenshot filenames (`-none` suffix in `public/images/`) and `onerror` fallback remain untouched per ADR-0001.
+- [x] `npm run check` and `npm run build` pass.

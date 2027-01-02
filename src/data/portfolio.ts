@@ -68,9 +68,11 @@ export interface PortfolioData {
   certifications: CertificationItem[];
 }
 
+export type ClientProjectItem = Omit<ProjectItem, 'subtitle' | 'image' | 'frameUrl'>;
+
 export interface ClientPortfolioPayload {
   profile: Pick<Profile, 'name' | 'role' | 'email' | 'linkedinUrl' | 'githubUrl'>;
-  projects: ProjectItem[];
+  projects: ClientProjectItem[];
   skills: SkillGroup[];
   whoamiLocation: string;
   primaryInstallCommand?: string;
@@ -86,7 +88,7 @@ export function getClientPayload(): ClientPortfolioPayload {
   const { name, role, email, linkedinUrl, githubUrl, location } = portfolio.profile;
   return {
     profile: { name, role, email, linkedinUrl, githubUrl },
-    projects: portfolio.projects,
+    projects: portfolio.projects.map(({ subtitle: _s, image: _i, frameUrl: _f, ...rest }) => rest),
     skills: portfolio.skills,
     whoamiLocation: `${location} · ${portfolio.education.institution}`,
     primaryInstallCommand: primaryOssProject?.installCommand,

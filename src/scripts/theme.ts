@@ -1,6 +1,6 @@
 type Theme = 'dark' | 'light';
 
-export function initThemeToggle(): HTMLButtonElement | null {
+export function initThemeToggle(): () => void {
   const themeBtn = document.getElementById('theme-toggle') as HTMLButtonElement | null;
 
   const getCurrentTheme = (): Theme => {
@@ -24,16 +24,14 @@ export function initThemeToggle(): HTMLButtonElement | null {
     syncThemeState();
   };
 
-  syncThemeState();
-
-  themeBtn?.addEventListener('click', () => {
+  const toggleTheme = (): void => {
     const next: Theme = getCurrentTheme() === 'dark' ? 'light' : 'dark';
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const docWithVT = document as Document & {
+    const docWithViewTransition = document as Document & {
       startViewTransition?: (cb: () => void) => { ready: Promise<void> };
     };
 
-    if (!docWithVT.startViewTransition || prefersReduced || !themeBtn) {
+    if (!docWithViewTransition.startViewTransition || prefersReduced || !themeBtn) {
       applyTheme(next);
       return;
     }
@@ -46,7 +44,7 @@ export function initThemeToggle(): HTMLButtonElement | null {
       Math.max(y, window.innerHeight - y),
     );
 
-    const transition = docWithVT.startViewTransition(() => applyTheme(next));
+    const transition = docWithViewTransition.startViewTransition(() => applyTheme(next));
     transition.ready.then(() => {
       document.documentElement.animate(
         {
@@ -62,7 +60,10 @@ export function initThemeToggle(): HTMLButtonElement | null {
         },
       );
     });
-  });
+  };
 
-  return themeBtn;
+  syncThemeState();
+  themeBtn?.addEventListener('click', toggleTheme);
+
+  return toggleTheme;
 }

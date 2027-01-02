@@ -4,11 +4,11 @@
 
 **Blocked by:** 02: Deepen portfolio data behind a single typed module
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] No monolithic inline feature script remains on the home page; interactions run via bundled TypeScript modules.
-- [ ] Dead `[data-filter]` logic is deleted.
-- [ ] Client receives only the minimal payload needed for interactive features (no unused `experience`, `education`, or `certifications` branches).
-- [ ] User-entered terminal input (e.g. `<img src=x onerror=alert(1)>`) renders as plain text, not HTML.
-- [ ] Drawer, lightbox, theme toggle with View Transition, clipboard copy, spotlight, scroll reveal, terminal, and command palette (`Ctrl+K`) all work as before with no FOUC on reload.
-- [ ] `npm run check` and `npm run build` pass.
+- [x] No monolithic inline feature script remains on the home page; interactions run via bundled TypeScript modules.
+- [x] Dead `[data-filter]` logic is deleted.
+- [x] Client receives only the minimal payload needed for interactive features (no unused `experience`, `education`, or `certifications` branches).
+- [x] User-entered terminal input (e.g. `<img src=x onerror=alert(1)>`) renders as plain text, not HTML.
+- [x] Drawer, lightbox, theme toggle with View Transition, clipboard copy, spotlight, scroll reveal, terminal, and command palette (`Ctrl+K`) all work as before with no FOUC on reload.
+- [x] `npm run check` and `npm run build` pass.

@@ -17,7 +17,7 @@ function makeSpan(text: string, className?: string): HTMLSpanElement {
 
 export function initTerminalAndPalette(
   payload: ClientPortfolioPayload,
-  themeBtn: HTMLButtonElement | null,
+  toggleTheme: () => void,
   overlays: OverlayController,
 ): void {
   const { profile, projects, skills, whoamiLocation, primaryInstallCommand } = payload;
@@ -36,47 +36,50 @@ export function initTerminalAndPalette(
     termOut.scrollTop = termOut.scrollHeight;
   };
 
-  const termCommands: Record<string, () => void> = {
-    help: () => {
+  const appendJoinedLines = <T,>(items: T[], build: (item: T, idx: number) => (Node | string)[]): void => {
+    const nodes: (Node | string)[] = [];
+    items.forEach((item, idx) => {
+      if (idx > 0) nodes.push('\n');
+      nodes.push(...build(item, idx));
+    });
+    appendLine(...nodes);
+  };
+
+  const termCommands = new Map<string, () => void>([
+    ['help', () => {
       appendLine(
         makeSpan('Available commands:', 'term-accent'),
         ' whoami, projects, skills, contact, theme, clear',
       );
-    },
-    whoami: () => {
+    }],
+    ['whoami', () => {
       appendLine(`${profile.name} — ${profile.role}\n${whoamiLocation}`);
-    },
-    projects: () => {
-      const nodes: (Node | string)[] = [];
-      projects.forEach((project, idx) => {
-        if (idx > 0) nodes.push('\n');
-        nodes.push(`${idx + 1}. ${project.title} `);
-        nodes.push(makeSpan(`[${project.category}]`, 'term-muted'));
-      });
-      appendLine(...nodes);
-    },
-    skills: () => {
-      const nodes: (Node | string)[] = [];
-      skills.forEach((group, idx) => {
-        if (idx > 0) nodes.push('\n');
-        nodes.push(makeSpan(`${group.group}:`, 'term-amber'));
-        nodes.push(` ${group.items.join(', ')}`);
-      });
-      appendLine(...nodes);
-    },
-    contact: () => {
+    }],
+    ['projects', () => {
+      appendJoinedLines(projects, (project, idx) => [
+        `${idx + 1}. ${project.title} `,
+        makeSpan(`[${project.category}]`, 'term-muted'),
+      ]);
+    }],
+    ['skills', () => {
+      appendJoinedLines(skills, (group) => [
+        makeSpan(`${group.group}:`, 'term-amber'),
+        ` ${group.items.join(', ')}`,
+      ]);
+    }],
+    ['contact', () => {
       appendLine(
         `Email: ${profile.email}\nLinkedIn: ${profile.linkedinUrl}\nGitHub: ${profile.githubUrl}`,
       );
-    },
-    theme: () => {
-      themeBtn?.click();
+    }],
+    ['theme', () => {
+      toggleTheme();
       appendLine('Switched theme.');
-    },
-    clear: () => {
+    }],
+    ['clear', () => {
       termOut?.replaceChildren();
-    },
-  };
+    }],
+  ]);
 
   termForm?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -87,7 +90,7 @@ export function initTerminalAndPalette(
     const cmd = raw.toLowerCase();
     appendLine(makeSpan('$', 'term-prompt'), ` ${raw}`);
 
-    const handler = termCommands[cmd];
+    const handler = termCommands.get(cmd);
     if (handler) {
       handler();
     } else {
@@ -119,7 +122,7 @@ export function initTerminalAndPalette(
           run: () => { copyText(primaryInstallCommand); },
         }]
       : []),
-    { label: 'Toggle Dark / Light Theme', hint: 'Theme', run: () => themeBtn?.click() },
+    { label: 'Toggle Dark / Light Theme', hint: 'Theme', run: toggleTheme },
     ...projects.map((project, idx) => ({
       label: `Inspect: ${project.title}`,
       hint: project.category,

@@ -7,8 +7,8 @@ import { initThemeToggle } from './theme';
 const payloadEl = document.getElementById('portfolio-payload');
 if (payloadEl?.textContent) {
   const payload = JSON.parse(payloadEl.textContent) as ClientPortfolioPayload;
-  const themeBtn = initThemeToggle();
+  const toggleTheme = initThemeToggle();
   initInteractions();
   const overlays = initOverlays(payload.projects);
-  initTerminalAndPalette(payload, themeBtn, overlays);
+  initTerminalAndPalette(payload, toggleTheme, overlays);
 }

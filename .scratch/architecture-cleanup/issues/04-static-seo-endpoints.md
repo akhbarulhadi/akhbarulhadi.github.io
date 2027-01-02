@@ -4,10 +4,10 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Static `public/robots.txt` and `public/sitemap.xml` are removed.
-- [ ] Prerendered static endpoints produce `dist/robots.txt` and `dist/sitemap.xml` during `npm run build` using `Astro.site`.
-- [ ] Base layout and home page read `Astro.site` instead of hardcoding `https://akhbarulhadi.github.io`.
-- [ ] Built `robots.txt` references the sitemap URL and built `sitemap.xml` is valid XML with a build-generated `lastmod` date.
-- [ ] `npm run build` passes.
+- [x] Static `public/robots.txt` and `public/sitemap.xml` are removed.
+- [x] Prerendered static endpoints produce `dist/robots.txt` and `dist/sitemap.xml` during `npm run build` using `Astro.site`.
+- [x] Base layout and home page read `Astro.site` instead of hardcoding `https://akhbarulhadi.github.io`.
+- [x] Built `robots.txt` references the sitemap URL and built `sitemap.xml` is valid XML with a build-generated `lastmod` date.
+- [x] `npm run build` passes.
